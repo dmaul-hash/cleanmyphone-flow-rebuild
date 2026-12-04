@@ -1,0 +1,1186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>Growth Audit — CleanMy®Phone</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Figtree:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme: only light;
+  /* ---- CleanMy®Phone, extracted from their live onboarding + paywall ---- */
+  --cp-purple-deep:#190733; --cp-purple-mid:#3C0F74; --cp-purple-glow:#8B2FCB;
+  --cp-pink:#FF53D6; --cp-pink-deep:#9A1FB0;
+  --cp-blue:#8FE3F7; --cp-blue-ink:#0E2027;
+  --cp-teal:#2BD9C9; --cp-slate:#C9CCD1; --cp-orange:#FFA63D;
+  --cp-chip-bg:#F3F1F7; --cp-chip-ink:#171321;
+  --cp-white:#FFFFFF; --cp-muted:rgba(255,255,255,.72); --cp-muted2:rgba(255,255,255,.52);
+  --r-ctl:26px; --r-media:28px;
+  /* ---- the report shell, in CleanMy®Phone's own palette ---- */
+  --bg:#FAF7FD; --bg2:#FFFFFF; --surf:#FFFFFF;
+  --hair:rgba(28,14,52,.09); --hair2:rgba(28,14,52,.16);
+  --ink:#1C0E34; --ink2:#473A5E; --ink3:#8B81A0;
+  --accent:#B22FD6; --accent-lift:#8A1FB0;
+  --panel:#FFFFFF; --panel-ink:#15181B; --panel-muted:#5F666D; --panel-line:#E9ECEF;
+  --accent-ink:#7A1A9E;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);
+  font-family:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+  font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 32px}
+@media(max-width:700px){.wrap{padding:0 20px}}
+
+/* ============ top bar ============ */
+.nav{position:sticky;top:0;z-index:70;background:rgba(250,247,253,.86);backdrop-filter:blur(18px) saturate(160%);
+  border-bottom:1px solid var(--hair)}
+.nav-in{max-width:1080px;margin:0 auto;padding:0 32px;height:58px;display:flex;align-items:center;gap:18px}
+@media(max-width:700px){.nav-in{padding:0 20px;gap:12px}}
+.nav-brand{display:flex;align-items:center;gap:9px;font-size:13.5px;font-weight:600;letter-spacing:-.01em}
+.nav-brand img{width:26px;height:26px;flex:none;display:block;border-radius:7px;box-shadow:0 1px 3px rgba(28,14,52,.25)}
+.nav-brand span{color:var(--ink2);font-weight:500}
+.nav-brand b{color:var(--ink);font-weight:600}
+.nav-links{margin-left:auto;display:flex;gap:2px;align-items:center}
+.nav-links button{padding:7px 14px;border-radius:8px;font-size:13px;font-weight:600;color:var(--ink3);transition:.16s}
+.nav-links button:hover{color:var(--ink)}
+.nav-links button.on{color:var(--ink);background:#fff;box-shadow:0 1px 4px rgba(28,14,52,.1)}
+@media(max-width:640px){.nav-brand span{display:none}}
+
+.view{display:none}
+.view.on{display:block}
+
+/* ============ hero ============ */
+.hero{padding:104px 0 0;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-340px;left:50%;transform:translateX(-50%);
+  width:1100px;height:640px;border-radius:50%;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(178,47,214,.17),transparent 72%)}
+.hero::after{content:'';position:absolute;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(40% 50% at 8% 20%,rgba(255,83,214,.14),transparent 70%),
+   radial-gradient(38% 45% at 92% 18%,rgba(143,227,247,.22),transparent 70%)}
+.hero>*{position:relative;z-index:1}
+.eyebrow{font-size:11.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--accent-lift);margin-bottom:26px}
+.hero h1{font-size:76px;line-height:.98;font-weight:700;letter-spacing:-.045em;margin:0 0 24px}
+@media(max-width:820px){.hero h1{font-size:46px}.hero{padding-top:70px}}
+.hero .lede{font-size:20px;line-height:1.5;font-weight:400;color:var(--ink2);max-width:600px;margin:0 auto;letter-spacing:-.012em}
+@media(max-width:820px){.hero .lede{font-size:17px}}
+.hero .meta{margin-top:30px;font-size:12.5px;color:var(--ink3);letter-spacing:.02em}
+.hero .meta b{color:var(--ink2);font-weight:600}
+
+.stats{display:flex;justify-content:center;gap:0;margin:70px auto 0;max-width:760px;
+  border-top:1px solid var(--hair);border-bottom:1px solid var(--hair)}
+.stat{flex:1;padding:26px 14px;text-align:center;border-left:1px solid var(--hair)}
+.stat:first-child{border-left:none}
+.stat b{display:block;font-size:26px;font-weight:700;letter-spacing:-.03em;color:var(--ink)}
+.stat span{display:block;font-size:11.5px;color:var(--ink3);margin-top:5px;line-height:1.35}
+@media(max-width:700px){.stat b{font-size:19px}.stat{padding:18px 8px}}
+
+.fb{max-width:760px;margin:0 auto;padding:30px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:26px;text-align:left}
+@media(max-width:700px){.fb{grid-template-columns:1fr;gap:20px;padding-top:24px}}
+.fb-k{grid-column:1/-1;font-size:10.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--ink3);text-align:center;margin-bottom:-6px}
+.fb-i{display:flex;gap:12px;align-items:flex-start}
+.fb-i .tick{width:18px;height:18px;flex:none;margin-top:3px;border-radius:50%;background:rgba(178,47,214,.16);
+  display:grid;place-items:center}
+.fb-i .tick svg{width:10px;height:10px;stroke:var(--accent-lift);stroke-width:3;fill:none;
+  stroke-linecap:round;stroke-linejoin:round}
+.fb-i p{font-size:14px;line-height:1.55;color:var(--ink2);margin:0}
+.fb-i p b{color:var(--ink);font-weight:700}
+
+.sec{padding:96px 0}
+.sec-k{font-size:11.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--ink3);margin-bottom:18px}
+.sec h2{font-size:38px;line-height:1.14;font-weight:700;letter-spacing:-.035em;margin:0 0 20px;max-width:680px}
+@media(max-width:820px){.sec h2{font-size:27px}.sec{padding:60px 0}}
+.sec p.body{font-size:17px;line-height:1.66;color:var(--ink2);max-width:640px;margin:0 0 18px;letter-spacing:-.008em}
+.sec p.body b{color:var(--ink);font-weight:600}
+.rule{height:1px;background:var(--hair);margin:0}
+
+.notes{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:40px;max-width:820px}
+@media(max-width:760px){.notes{grid-template-columns:1fr}}
+.note{background:var(--surf);border:1px solid var(--hair);box-shadow:0 2px 10px rgba(28,14,52,.04);border-radius:16px;padding:24px 26px}
+.note h4{font-size:15px;font-weight:700;letter-spacing:-.015em;margin:0 0 8px}
+.note p{font-size:14px;line-height:1.6;color:var(--ink2);margin:0}
+
+.ideas{display:flex;flex-direction:column;gap:0;margin-top:14px;border-top:1px solid var(--hair)}
+.idea{display:grid;grid-template-columns:52px 1fr 180px;gap:26px;align-items:start;
+  padding:30px 4px;border-bottom:1px solid var(--hair);text-align:left;width:100%;transition:.18s}
+.idea:hover{background:rgba(255,255,255,.7)}
+@media(max-width:780px){.idea{grid-template-columns:38px 1fr;gap:16px}}
+.idea .no{font-size:13px;font-weight:700;color:var(--ink3);padding-top:4px;letter-spacing:.02em}
+.idea h3{font-size:21px;line-height:1.25;font-weight:700;letter-spacing:-.024em;margin:0 0 7px}
+@media(max-width:820px){.idea h3{font-size:18px}}
+.idea p{font-size:14.5px;line-height:1.6;color:var(--ink2);margin:0;max-width:540px}
+.idea .out{text-align:right;padding-top:3px}
+@media(max-width:780px){.idea .out{grid-column:2;text-align:left;padding-top:12px}}
+.idea .out b{display:block;font-size:19px;font-weight:700;letter-spacing:-.025em;color:var(--accent-lift);white-space:nowrap}
+.idea .out span{display:block;font-size:10.5px;color:var(--ink3);margin-top:3px;letter-spacing:.04em;text-transform:uppercase;font-weight:600}
+.idea .seeit{display:inline-flex;align-items:center;gap:5px;margin-top:11px;font-size:12.5px;
+  font-weight:600;color:var(--accent-lift)}
+.idea .seeit svg{width:12px;height:12px}
+
+.band{background:var(--surf);border:1px solid var(--hair);border-radius:28px;box-shadow:0 2px 10px rgba(28,14,52,.04);padding:40px 44px;margin-top:44px;
+  display:flex;align-items:center;gap:36px;flex-wrap:wrap}
+@media(max-width:700px){.band{padding:28px 24px;gap:22px}}
+.band .lab{font-size:11.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--ink3);margin-bottom:10px}
+.band .txt{flex:1;min-width:240px}
+.band .txt p{font-size:15.5px;line-height:1.6;color:var(--ink2);margin:0}
+.band .nums{display:flex;gap:34px}
+.band .nums div b{display:block;font-size:30px;font-weight:700;letter-spacing:-.035em;color:var(--accent-lift)}
+.band .nums div span{display:block;font-size:11px;color:var(--ink3);margin-top:2px;letter-spacing:.04em;
+  text-transform:uppercase;font-weight:600}
+
+.cta-row{display:flex;justify-content:center;align-items:center;gap:22px;flex-wrap:wrap;margin-top:52px}
+.bigbtn{display:inline-flex;align-items:center;gap:9px;background:var(--accent);color:#fff;
+  font-size:15px;font-weight:700;letter-spacing:-.01em;padding:15px 26px;border-radius:30px;transition:.16s}
+.bigbtn:hover{filter:brightness(1.08)}
+.bigbtn svg{width:15px;height:15px}
+
+.foot{border-top:1px solid var(--hair);padding:36px 0 70px;font-size:12.5px;line-height:1.6;color:var(--ink3)}
+
+.herobtns{display:flex;justify-content:center;margin-top:30px}
+.ghostbtn{display:inline-flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--hair2);color:var(--ink);font-size:14px;
+  font-weight:700;padding:9px 20px 9px 9px;border-radius:30px;box-shadow:0 2px 12px rgba(28,14,52,.06);transition:.16s}
+.ghostbtn:hover{box-shadow:0 4px 18px rgba(28,14,52,.1)}
+.ghostbtn .pl{width:30px;height:30px;border-radius:50%;background:var(--accent);display:grid;place-items:center}
+.ghostbtn .pl svg{width:12px;height:12px;fill:#fff;margin-left:2px}
+
+/* ============ prototype stage ============ */
+.stage{display:grid;grid-template-columns:minmax(440px,1fr) minmax(400px,470px);gap:0;
+  align-items:start;min-height:calc(100vh - 58px)}
+@media(max-width:1080px){.stage{grid-template-columns:1fr}}
+.phonecol{padding:34px 24px 46px;display:flex;flex-direction:column;align-items:center;gap:18px}
+.panelcol{border-left:1px solid var(--hair);background:var(--panel);color:var(--panel-ink);
+  min-height:calc(100vh - 58px);position:sticky;top:58px;max-height:calc(100vh - 58px);overflow-y:auto}
+@media(max-width:1080px){.panelcol{position:static;max-height:none;border-left:none;border-top:1px solid var(--hair)}}
+
+.phone{position:relative;width:390px;height:844px;flex:none;background:#000;border:11px solid #000;
+  border-radius:46px;box-shadow:0 0 0 1.5px #D5D9DC,0 34px 70px -22px rgba(28,14,52,.35)}
+.phone-in{position:absolute;inset:0;border-radius:36px;overflow:hidden;background:var(--cp-purple-deep);color-scheme:only light}
+.island{position:absolute;top:9px;left:50%;transform:translateX(-50%);width:104px;height:30px;background:#000;
+  border-radius:16px;z-index:60;pointer-events:none}
+.sbar{position:absolute;top:0;left:0;right:0;height:50px;z-index:55;pointer-events:none;display:flex;
+  align-items:center;justify-content:space-between;padding:14px 28px 0 34px;font:700 15px/1 'Figtree',sans-serif;color:#fff;transition:color .3s}
+.sbar.dim{color:#111}
+.sbar .glyphs{display:flex;gap:5px;align-items:center}
+.homebar{position:absolute;bottom:7px;left:50%;transform:translateX(-50%);width:134px;height:5px;
+  border-radius:3px;background:rgba(255,255,255,.9);z-index:56;pointer-events:none;transition:background .3s}
+.homebar.dim{background:#111}
+.screenwrap{position:absolute;inset:0;overflow:hidden;background:var(--cp-purple-deep)}
+
+/* ============ phone screens — CleanMy®Phone's system, all prefixed scr-/cp- ============ */
+.scr{position:absolute;inset:0;display:flex;flex-direction:column;background:var(--cp-purple-deep);color:#fff;
+  font-family:'Figtree',-apple-system,sans-serif;
+  transform:translateX(100%);transition:transform .36s cubic-bezier(.32,.72,0,1);z-index:10;will-change:transform}
+.scr.is-active{transform:translateX(0);z-index:20}
+.scr.is-past{transform:translateX(-24%)}
+.scr.sheet{transform:translateY(100%)}
+.scr.sheet.is-active{transform:translateY(0);z-index:30}
+.scr.nofx{transition:none}
+.scr-top{flex:none;padding:56px 22px 0;position:relative;z-index:2}
+.scr-body{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;padding:0 22px;scrollbar-width:none;position:relative;z-index:2}
+.scr-body::-webkit-scrollbar{display:none}
+.scr-foot{flex:none;padding:14px 22px 30px;position:relative;z-index:2}
+
+.cp-bg-grad{position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:radial-gradient(90% 55% at 50% 8%,var(--cp-purple-glow) 0%,var(--cp-purple-mid) 46%,var(--cp-purple-deep) 85%)}
+
+.cp-back{width:40px;height:40px;flex:none;border-radius:50%;background:rgba(255,255,255,.12);display:grid;place-items:center;color:#fff}
+.cp-back svg{width:18px;height:18px}
+
+.cp-icon{width:92px;height:92px;border-radius:26px;margin:0 auto;display:block;position:relative;
+  background:linear-gradient(135deg,#FF8FEA,var(--cp-pink) 45%,var(--cp-pink-deep));
+  box-shadow:inset 0 2px 10px rgba(255,255,255,.35),0 14px 28px -10px rgba(154,31,176,.7)}
+.cp-icon::before{content:'';position:absolute;left:18%;top:36%;width:3px;height:30px;background:#E9E6F2;border-radius:2px;
+  transform:rotate(28deg);transform-origin:bottom center}
+.cp-icon::after{content:'';position:absolute;left:50%;top:22%;width:3px;height:40px;background:#E9E6F2;border-radius:2px;
+  transform:translateX(-50%) rotate(-10deg);transform-origin:bottom center}
+
+.cp-h{font-size:27px;line-height:1.16;font-weight:800;letter-spacing:-.025em;text-align:center;margin:22px 0 0;color:#fff}
+.cp-sub{font-size:14.5px;line-height:1.45;color:var(--cp-muted);margin:14px 0 0;text-align:center;font-weight:500}
+.cp-sub u{text-decoration:underline}
+
+.cp-btn{display:block;width:100%;height:56px;border-radius:var(--r-ctl);background:var(--cp-blue);color:var(--cp-blue-ink);
+  font:700 18px/1 'Figtree',sans-serif;letter-spacing:-.005em;transition:filter .15s;
+  box-shadow:0 8px 20px -10px rgba(143,227,247,.5)}
+.cp-btn:hover{filter:brightness(1.04)}
+.cp-btn[disabled]{opacity:.5;cursor:default}
+.cp-ghost{display:block;width:100%;height:40px;margin-top:4px;font:700 14px/1 'Figtree',sans-serif;color:var(--cp-muted)}
+
+/* feature carousel */
+.cp-grid2{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:20px}
+.cp-tile{position:relative;border-radius:20px;overflow:hidden;aspect-ratio:1/0.95;background:#2a1448}
+.cp-tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.cp-card{position:relative;border-radius:24px;overflow:hidden;margin-top:18px}
+.cp-card img{display:block;width:100%;height:auto}
+.cp-fh{font-size:24px;line-height:1.2;font-weight:800;letter-spacing:-.022em;text-align:center;color:#fff;margin:22px 4px 0}
+.cp-fs{font-size:14.5px;line-height:1.45;color:var(--cp-muted);text-align:center;margin-top:10px;font-weight:500}
+
+/* wheel (library size) */
+.cp-wheelwrap{position:relative;margin:30px auto 0;width:100%;max-width:300px;height:220px;display:flex;align-items:stretch}
+.cp-wheelbar{position:absolute;left:0;right:0;top:88px;height:44px;border-radius:14px;background:rgba(255,255,255,.1);
+  border:2px solid rgba(255,255,255,.28);pointer-events:none}
+.cp-wheel{position:relative;flex:1;height:220px;overflow-y:scroll;scroll-snap-type:y mandatory;scrollbar-width:none;
+  -webkit-mask-image:linear-gradient(180deg,transparent,#000 30%,#000 70%,transparent);
+          mask-image:linear-gradient(180deg,transparent,#000 30%,#000 70%,transparent)}
+.cp-wheel::-webkit-scrollbar{display:none}
+.cp-wheel .cp-sp{height:88px}
+.cp-wheel .cp-it{height:44px;scroll-snap-align:center;display:flex;align-items:center;justify-content:center;
+  font:700 24px/1 'Figtree',sans-serif;color:#fff;letter-spacing:-.01em}
+.cp-unit{flex:none;width:92px;display:flex;align-items:center;font:700 16px/1 'Figtree',sans-serif;color:var(--cp-blue);position:relative;z-index:2}
+.cp-note{margin-top:26px;background:rgba(255,255,255,.08);border-radius:20px;padding:15px 16px;font-size:13.5px;line-height:1.45;color:var(--cp-muted);text-align:center}
+
+/* loader (scan) */
+.scr--scan .cp-bg-grad{background:radial-gradient(90% 55% at 50% 10%,var(--cp-purple-glow) 0%,var(--cp-purple-mid) 55%,var(--cp-purple-deep) 90%)}
+.cp-loadwrap{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%}
+.cp-spin{width:108px;height:108px;margin-bottom:26px;position:relative}
+.cp-spin svg{width:100%;height:100%;animation:spin 2.2s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.cp-lsteps{width:100%;max-width:290px;display:flex;flex-direction:column;gap:13px;margin-top:6px}
+.cp-ls{display:flex;align-items:center;gap:11px;font-size:14.5px;font-weight:600;color:var(--cp-muted2);transition:.35s}
+.cp-ls.on{color:#fff}
+.cp-ls .d{width:22px;height:22px;flex:none;border-radius:50%;border:2px solid rgba(255,255,255,.35);display:grid;place-items:center;transition:.35s}
+.cp-ls.on .d{background:#fff;border-color:#fff}
+.cp-ls .d svg{width:12px;height:12px;stroke:var(--cp-pink-deep);stroke-width:3.2;fill:none;opacity:0;stroke-linecap:round;stroke-linejoin:round}
+.cp-ls.on .d svg{opacity:1}
+
+/* result / payoff */
+.cp-ring{position:relative;width:168px;height:168px;margin:18px auto 0;border-radius:50%}
+.cp-ring .c{position:absolute;inset:14px;border-radius:50%;background:var(--cp-purple-deep);display:flex;flex-direction:column;align-items:center;justify-content:center}
+.cp-ring .c b{font-size:30px;font-weight:900;letter-spacing:-.03em;color:#fff;line-height:1}
+.cp-ring .c span{font-size:11.5px;font-weight:700;color:var(--cp-muted);margin-top:5px;text-align:center;line-height:1.3}
+.cp-stats{display:flex;flex-direction:column;gap:10px;margin-top:22px}
+.cp-srow{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.07);border-radius:18px;padding:12px 14px}
+.cp-srow i{width:10px;height:10px;border-radius:50%;flex:none}
+.cp-srow div{flex:1;font-size:13.5px;color:var(--cp-muted);font-weight:500}
+.cp-srow b{display:block;color:#fff;font-size:15px;font-weight:800}
+.cp-lock{display:flex;align-items:center;gap:12px;margin-top:16px;background:rgba(255,255,255,.07);border:1.5px dashed rgba(255,255,255,.22);border-radius:20px;padding:13px 14px}
+.cp-lock svg{width:20px;height:20px;flex:none;stroke:var(--cp-blue);stroke-width:2;fill:none}
+.cp-lock div{font-size:12.5px;line-height:1.4;color:var(--cp-muted)}
+.cp-lock div b{display:block;color:#fff;font-size:13.5px;font-weight:800}
+
+/* paywall */
+.scr--pay{background:var(--cp-purple-deep)}
+.scr--pay .scr-top{padding:50px 20px 10px}
+.scr--pay .scr-body{padding:0 20px}
+.scr--pay .scr-foot{padding:10px 20px 26px;background:linear-gradient(180deg,rgba(25,7,51,0),var(--cp-purple-deep) 20%)}
+.cp-x{position:absolute;right:20px;top:52px;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.14);
+  display:grid;place-items:center;color:#fff;z-index:5}
+.cp-x svg{width:19px;height:19px}
+.cp-payh{font-size:23px;line-height:1.16;font-weight:800;letter-spacing:-.025em;text-align:center;margin:6px 30px 0;color:#fff}
+.cp-paysub{font-size:14px;font-weight:600;color:var(--cp-muted);text-align:center;margin-top:7px}
+.cp-proof{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:14px}
+.cp-pchip{display:inline-flex;align-items:center;gap:5px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.14);
+  border-radius:12px;padding:5px 9px;font:700 11px/1 'Figtree',sans-serif;color:#fff;white-space:nowrap}
+.cp-feat{margin-top:16px;background:rgba(255,255,255,.07);border-radius:24px;padding:14px 16px;display:flex;flex-direction:column;gap:11px}
+.cp-f{display:flex;align-items:center;gap:12px;font-size:14px;line-height:1.3;color:var(--cp-muted)}
+.cp-f b{font-weight:800;color:#fff}
+.cp-dot{width:22px;height:22px;border-radius:50%;flex:none;display:grid;place-items:center}
+.cp-dot svg{width:11px;height:11px;stroke:#171321;stroke-width:3.2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.cp-plans{display:flex;flex-direction:column;gap:12px;margin-top:16px}
+.cp-plan{position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;text-align:left;
+  background:rgba(255,255,255,.06);border:2px solid rgba(255,255,255,.14);border-radius:22px;padding:13px 16px;transition:.16s}
+.cp-plan.on{background:rgba(143,227,247,.14);border-color:var(--cp-blue)}
+.cp-plan .t{display:block;font-size:16.5px;font-weight:700;color:#fff}
+.cp-plan .s{display:block;font-size:13px;font-weight:500;color:var(--cp-muted);margin-top:3px}
+.cp-plan .s em{font-style:normal;font-weight:800;color:var(--cp-blue)}
+.cp-radio{width:26px;height:26px;flex:none;border-radius:50%;border:2px solid rgba(255,255,255,.3);display:grid;place-items:center;transition:.16s}
+.cp-plan.on .cp-radio{background:var(--cp-blue);border-color:var(--cp-blue)}
+.cp-radio i{width:9px;height:9px;border-radius:50%;background:var(--cp-blue-ink);opacity:0}
+.cp-plan.on .cp-radio i{opacity:1}
+.cp-badge{position:absolute;top:-11px;left:16px;background:var(--cp-pink);color:#fff;border-radius:9px;padding:2px 9px;
+  font:800 11px/1.3 'Figtree',sans-serif}
+.cp-trust{font-size:12.5px;font-weight:600;color:var(--cp-muted);text-align:center;margin:0 0 9px}
+.cp-legal{display:flex;justify-content:center;gap:16px;margin-top:10px}
+.cp-legal a{font-size:11.5px;color:var(--cp-muted2);text-decoration:none;font-weight:500}
+
+/* offer (lifetime comparison) */
+.scr--offer{background:var(--cp-purple-deep)}
+.cp-oh{font-size:26px;line-height:1.18;font-weight:800;letter-spacing:-.022em;text-align:center;color:#fff;margin:4px 10px 0}
+.cp-osub{font-size:14px;color:var(--cp-muted);text-align:center;margin-top:9px}
+.cp-cmp{margin-top:20px;background:rgba(255,255,255,.06);border-radius:24px;padding:6px 14px;overflow:hidden}
+.cp-cmp-h{display:grid;grid-template-columns:1fr 64px 76px;gap:6px;padding:12px 0 8px;border-bottom:1px solid rgba(255,255,255,.12)}
+.cp-cmp-h span{font:800 12px/1 'Figtree',sans-serif;color:var(--cp-muted);text-align:center}
+.cp-cmp-h span:first-child{text-align:left}
+.cp-cmp-row{display:grid;grid-template-columns:1fr 64px 76px;gap:6px;padding:11px 0;align-items:center;border-bottom:1px solid rgba(255,255,255,.06)}
+.cp-cmp-row:last-child{border-bottom:none}
+.cp-cmp-row span.lab{font-size:13px;color:#fff;font-weight:600}
+.cp-cmp-row .yn{text-align:center;font-size:15px}
+.cp-cmp-row .no{color:rgba(255,255,255,.3)}
+.cp-cmp-row .yes{color:var(--cp-teal)}
+.cp-oprice{text-align:center;margin-top:20px}
+.cp-oprice b{font-size:44px;font-weight:800;letter-spacing:-.02em;color:#fff}
+.cp-oprice span{display:block;font-size:13px;color:var(--cp-muted);margin-top:6px;font-weight:500}
+
+/* permissions */
+.cp-pcard{background:rgba(255,255,255,.07);border-radius:22px;padding:16px 16px;margin-top:14px;display:flex;gap:14px;align-items:flex-start}
+.cp-pcard .ic{width:42px;height:42px;border-radius:13px;background:rgba(255,255,255,.1);flex:none;display:grid;place-items:center}
+.cp-pcard .ic svg{width:20px;height:20px;stroke:var(--cp-blue);fill:none;stroke-width:2}
+.cp-pcard div.tx b{display:block;color:#fff;font-size:14.5px;font-weight:800;margin-bottom:4px}
+.cp-pcard div.tx p{font-size:12.5px;line-height:1.42;color:var(--cp-muted);margin:0}
+.cp-allow{flex:none;align-self:center;padding:8px 14px;border-radius:14px;background:rgba(255,255,255,.12);
+  font:700 12.5px/1 'Figtree',sans-serif;color:#fff;transition:.15s}
+.cp-allow.on{background:var(--cp-teal);color:#0C2420}
+
+/* all set */
+.cp-check{width:100px;height:100px;border-radius:50%;background:rgba(43,217,201,.16);display:grid;place-items:center;margin:40px auto 0}
+.cp-check svg{width:46px;height:46px;stroke:var(--cp-teal);stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}
+
+/* dark/light toggle of the PHONE — their default is this dark-purple scheme;
+   "light" below is our faithful approximation (no light frame was supplied) */
+.phone-in.cp-light{--cp-purple-deep:#FBF7FF;--cp-purple-mid:#F1E4FB;--cp-purple-glow:#F7E8FC;
+  background:var(--cp-purple-deep)}
+.phone-in.cp-light .scr{color:var(--ink);background:var(--cp-purple-deep)}
+.phone-in.cp-light .screenwrap{background:var(--cp-purple-deep)}
+.phone-in.cp-light .cp-h,.phone-in.cp-light .cp-fh,.phone-in.cp-light .cp-payh,.phone-in.cp-light .cp-oh,
+.phone-in.cp-light .cp-plan .t,.phone-in.cp-light .cp-f b,.phone-in.cp-light .cp-ls.on,.phone-in.cp-light .cp-srow b,
+.phone-in.cp-light .cp-cmp-row span.lab,.phone-in.cp-light .cp-oprice b,.phone-in.cp-light .cp-pcard div.tx b,
+.phone-in.cp-light .cp-it,.phone-in.cp-light .cp-wheel .cp-it{color:var(--ink)}
+.phone-in.cp-light .cp-sub,.phone-in.cp-light .cp-fs,.phone-in.cp-light .cp-paysub,.phone-in.cp-light .cp-osub,
+.phone-in.cp-light .cp-plan .s,.phone-in.cp-light .cp-f,.phone-in.cp-light .cp-note,.phone-in.cp-light .cp-ls,
+.phone-in.cp-light .cp-srow div,.phone-in.cp-light .cp-trust,.phone-in.cp-light .cp-legal a,.phone-in.cp-light .cp-lock div,
+.phone-in.cp-light .cp-pcard div.tx p,.phone-in.cp-light .cp-oprice span{color:var(--ink3)}
+.phone-in.cp-light .cp-back,.phone-in.cp-light .cp-x{background:rgba(28,14,52,.07);color:var(--ink)}
+.phone-in.cp-light .cp-wheelbar{background:rgba(28,14,52,.05);border-color:rgba(28,14,52,.14)}
+.phone-in.cp-light .cp-note,.phone-in.cp-light .cp-feat,.phone-in.cp-light .cp-srow,.phone-in.cp-light .cp-plan,
+.phone-in.cp-light .cp-cmp,.phone-in.cp-light .cp-pcard,.phone-in.cp-light .cp-lock{background:rgba(28,14,52,.045)}
+.phone-in.cp-light .cp-plan{border-color:rgba(28,14,52,.1)}
+.phone-in.cp-light .cp-plan.on{background:rgba(178,47,214,.1);border-color:var(--accent)}
+.phone-in.cp-light .cp-radio{border-color:rgba(28,14,52,.22)}
+.phone-in.cp-light .cp-pchip{background:rgba(28,14,52,.06);border-color:rgba(28,14,52,.12);color:var(--ink)}
+.phone-in.cp-light .cp-ls .d{border-color:rgba(28,14,52,.22)}
+.phone-in.cp-light .cp-cmp-row{border-color:rgba(28,14,52,.08)}
+.phone-in.cp-light .cp-cmp-h{border-color:rgba(28,14,52,.14)}
+.phone-in.cp-light .cp-allow{background:rgba(28,14,52,.08);color:var(--ink)}
+.phone-in.cp-light .cp-ring .c{background:var(--cp-purple-deep)}
+.phone-in.cp-light .cp-ring .c b{color:var(--ink)}
+.phone-in.cp-light .cp-check{background:rgba(43,217,201,.14)}
+
+/* prototype toolbar, walkthrough, QR */
+.tools{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:520px}
+.seg{display:inline-flex;align-items:center;background:#fff;border:1px solid #E1DCE8;border-radius:20px;padding:3px;gap:2px}
+.seg span{font:700 10px/1 'Plus Jakarta Sans',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3);padding:0 6px 0 8px}
+.seg button{padding:6px 11px;border-radius:16px;font:600 12px/1 'Plus Jakarta Sans',sans-serif;color:var(--ink2);transition:.14s}
+.seg button.on{background:var(--ink);color:#fff}
+.demo-btn{display:inline-flex;align-items:center;gap:7px;padding:9px 14px;border-radius:20px;background:var(--accent);color:#fff;
+  font:700 12px/1 'Plus Jakarta Sans',sans-serif}
+.demo-cap{width:390px;max-width:calc(100vw - 24px);background:#fff;border:1px solid var(--hair);border-radius:16px;padding:14px 14px 12px;
+  display:flex;align-items:center;gap:12px;position:relative;overflow:hidden;box-shadow:0 4px 18px rgba(28,14,52,.07)}
+.demo-cap .bar{position:absolute;left:0;top:0;right:0;height:3px;background:#EEE8F2}
+.demo-cap .bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .25s linear}
+.demo-cap p{flex:1;font-size:13.5px;line-height:1.45;color:var(--ink);margin:0;font-weight:500}
+.demo-cap button{font:700 12px/1 'Plus Jakarta Sans',sans-serif;color:var(--ink2);padding:7px 10px;border-radius:12px;border:1px solid #E1DCE8;flex:none}
+.finger{position:absolute;z-index:90;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:rgba(28,14,52,.3);
+  border:2px solid rgba(255,255,255,.95);box-shadow:0 4px 14px rgba(0,0,0,.25);pointer-events:none;opacity:0;left:50%;top:60%;
+  transition:left .32s cubic-bezier(.4,0,.2,1),top .32s cubic-bezier(.4,0,.2,1),opacity .2s,transform .15s}
+.finger.show{opacity:1}
+.finger.press{transform:scale(.78);background:rgba(28,14,52,.44)}
+.qr{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--hair);border-radius:16px;padding:10px 16px 10px 10px;text-align:left}
+.qr img{width:135px;height:135px;display:block;image-rendering:pixelated;border-radius:6px}
+.qr span{font-size:12.5px;line-height:1.45;color:var(--ink2)}
+.qr b{display:block;color:var(--ink);font-size:13.5px}
+@media(max-width:1080px){.qr{display:none}}
+
+#view-proto .tools{order:0} #view-proto .demo-cap{order:1} #view-proto .phone{order:2} #view-proto .chips{order:3}
+#view-proto .chiphint{order:4} #view-proto .qr{order:5}
+/* on a phone: the prototype is the screen */
+@media(max-width:500px){
+  #view-proto .phonecol{padding:0 0 28px;gap:14px}
+  #view-proto .phone{width:100vw;height:calc(100svh - 58px);min-height:640px;border:0;border-radius:0;box-shadow:none;order:1}
+  #view-proto .phone-in{border-radius:0}
+  #view-proto .island,#view-proto .sbar,#view-proto .homebar{display:none}
+  #view-proto .scr-top{padding-top:16px}
+  #view-proto .scr-foot{padding-bottom:18px}
+  #view-proto .scr--pay .scr-top{padding-top:14px}
+  #view-proto .tools{order:3;padding:0 12px}
+  #view-proto .demo-cap{position:fixed;left:12px;right:12px;bottom:12px;width:auto;max-width:none;z-index:95}
+  #view-proto .chips{order:4;padding:0 12px}
+  #view-proto .chiphint{order:5}
+}
+
+/* chips */
+.chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;max-width:470px;margin:0 auto}
+.chip{padding:7px 13px;border-radius:20px;border:1px solid #E1DCE8;background:#fff;
+  font:600 12px/1 'Plus Jakarta Sans',sans-serif;color:var(--ink2);transition:.14s}
+.chip:hover{color:var(--ink);border-color:#CBC2D6}
+.chip.offer{border-style:dashed;border-color:var(--accent);color:var(--accent-lift)}
+.chip.on{background:var(--accent);border-color:var(--accent);color:#fff;border-style:solid}
+.chiphint{text-align:center;font-size:11px;color:var(--ink3);margin:0;max-width:430px}
+
+/* ============ the short panel ============ */
+.pn{padding:30px 30px 60px}
+.pn-n{font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-ink)}
+.pn-n.ctx{color:var(--panel-muted)}
+.pn-t{font-size:23px;line-height:1.18;font-weight:700;letter-spacing:-.028em;margin:8px 0 0;color:var(--panel-ink)}
+.pn-hyp{font-size:15px;line-height:1.62;color:#2E353B;margin:16px 0 0}
+.pn-hyp b{font-weight:700;color:var(--panel-ink)}
+.pn-out{margin-top:22px;border-top:1px solid var(--panel-line);padding-top:18px}
+.pn-out .lab{font-size:10px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--panel-muted)}
+.pn-out .v{font-size:31px;font-weight:700;letter-spacing:-.035em;color:var(--accent-ink);margin-top:7px;line-height:1}
+.pn-kept{margin-top:22px;font-size:12.5px;line-height:1.55;color:var(--panel-muted)}
+.pn-kept b{color:#2E353B;font-weight:700}
+.pn-foot{font-size:11.5px;line-height:1.55;color:var(--panel-muted);border-top:1px solid var(--panel-line);
+  padding-top:14px;margin-top:26px}
+.pn-sep{height:1px;background:var(--panel-line);margin:26px 0}
+.hidden{display:none !important}
+</style>
+</head>
+<body>
+
+<div class="nav">
+  <div class="nav-in">
+    <div class="nav-brand">
+      <img src="img/icon.png" alt="CleanMy®Phone">
+      <b>Growth Audit</b><span>· CleanMy®Phone</span>
+    </div>
+    <div class="nav-links">
+      <button class="on" data-view="over">Overview</button>
+      <button data-view="proto">Prototype</button>
+    </div>
+  </div>
+</div>
+
+<!-- ======================= OVERVIEW ======================= -->
+<div class="view on" id="view-over">
+
+<div class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Growth Audit · December 2026</div>
+    <h1>CleanMy®Phone</h1>
+    <p class="lede">Five ideas to unlock more revenue from the traffic you already have.</p>
+    <div class="meta">Prepared by <b>Adapty</b> · based on your live iOS flow and your App Store listing</div>
+    <div class="herobtns"><button class="ghostbtn" data-demo><span class="pl"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z"/></svg></span>Watch the 30-second walkthrough</button></div>
+    <div class="stats">
+      <div class="stat"><b>30,000+</b><span>apps run subscriptions<br>on Adapty</span></div>
+      <div class="stat"><b>5</b><span>ideas, each rebuilt<br>as a working screen</span></div>
+      <div class="stat"><b>0</b><span>design changes<br>to your art direction</span></div>
+    </div>
+
+    <div class="fb">
+      <div class="fb-k">Built in Adapty Flow Builder</div>
+      <div class="fb-i">
+        <span class="tick"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>
+        <p><b>Millions of dollars</b> in subscription revenue pass through Flow Builder every month.</p>
+      </div>
+      <div class="fb-i">
+        <span class="tick"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>
+        <p><b>Nearly 500 apps</b> actively build their paywalls and onboarding in it — plenty of them past $100K MRR.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="sec">
+  <div class="wrap">
+    <div class="sec-k">What this is</div>
+    <h2>We opened CleanMy®Phone the way a new user does, then rebuilt the parts we think are leaving money on the table.</h2>
+    <p class="body">Adapty powers subscriptions for <b>30,000+ apps</b>, so we get to see what actually moves conversion and ARPU across the market rather than inside one app. We pointed that at CleanMy®Phone: installed it, went through onboarding, read your App Store listing and MacPaw's own product page, and looked for gaps between what you already have and what you currently show people before asking them to pay $36.99 a year.</p>
+    <p class="body">What follows is five ideas — not fifteen. Each one is a hypothesis you can A/B test, and each one is built into a clickable prototype so you can see it rather than imagine it. <b>The prototype uses your design, not ours.</b></p>
+
+    <div class="notes">
+      <div class="note">
+        <h4>We did not redesign your app</h4>
+        <p>Every screen in the prototype is yours — your purple gradient, your pink clock-hand icon, your light-blue buttons, your exact video and photo tiles with the real GB badges and checkmarks. Only the order changed, plus one new screen that reuses your own scan. This is not a design pitch.</p>
+      </div>
+      <div class="note">
+        <h4>You may have tested some of this</h4>
+        <p>We are working from the outside, so we cannot see your experiment history. If one of these is something you have already run, tell us — we will go deeper on the rest rather than repeat it.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="rule"></div>
+
+<div class="sec">
+  <div class="wrap">
+    <div class="sec-k">The five ideas</div>
+    <h2>Ranked by what we would test first.</h2>
+    <p class="body">Each one links straight to the screen in the prototype.</p>
+
+    <div class="ideas">
+      <button class="idea" data-jump="library">
+        <span class="no">01</span>
+        <span>
+          <h3>Show what's clogging their phone, before the price</h3>
+          <p>Today the first real scan only happens after someone pays $36.99/year — your own flow shows "Duplicates: 43" and "Similar photos: 29" only once they're already a customer. A free preview scan, run before the paywall, turns an abstract 4.6★ rating into a real number for this exact phone.</p>
+          <span class="seeit">See the screen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </span>
+        <span class="out"><b>CR +15–20%</b><span>to purchase</span></span>
+      </button>
+
+      <button class="idea" data-jump="paywall">
+        <span class="no">02</span>
+        <span>
+          <h3>Name the exact number in your headline</h3>
+          <p>"Premium Plan" today could be any cleaner app. Swap it for the real figure the preview scan just found — "Free up 9.1 GB in under a minute" — and the paywall is now making a promise about this phone, not a category.</p>
+          <span class="seeit">See the screen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </span>
+        <span class="out"><b>CR +10–15%</b><span>to purchase</span></span>
+      </button>
+
+      <button class="idea" data-jump="paywall">
+        <span class="no">03</span>
+        <span>
+          <h3>Put your own proof on the paywall</h3>
+          <p>Your 4.6★ from 23K ratings, 7M downloads, an Apple App of the Day feature and a Red Dot Design Award all live on MacPaw's marketing site and the App Store listing — none of it appears anywhere inside the actual paywall a prospect is staring at.</p>
+          <span class="seeit">See the screen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </span>
+        <span class="out"><b>CR +10–15%</b><span>trust</span></span>
+      </button>
+
+      <button class="idea" data-jump="permissions">
+        <span class="no">04</span>
+        <span>
+          <h3>Move notification &amp; tracking prompts past the paywall</h3>
+          <p>Right now a brand-new install is hit with the system Notifications dialog, then the App Tracking Transparency dialog, back to back, before they have even reached your first feature screen. Both still need answering — just not before anyone has seen what the app does.</p>
+          <span class="seeit">See the screen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </span>
+        <span class="out"><b>CR +10–15%</b><span>onboarding completion</span></span>
+      </button>
+
+      <button class="idea" data-jump="offer">
+        <span class="no">05</span>
+        <span>
+          <h3>Give the close button a real offer, not a repeat trial</h3>
+          <p>Your "Unlimited access" lifetime SKU at $34.99 — a real, store-published, one-time price — never appears on the close path today. Someone who just said no to a subscription sees nothing but the same trial again.</p>
+          <span class="seeit">See the screen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </span>
+        <span class="out"><b>ARPU +10–15%</b><span>second chance</span></span>
+      </button>
+    </div>
+
+    <div class="band">
+      <div class="txt">
+        <div class="lab">Potential outcome</div>
+        <p>Run together, these five move the same funnel at three points — what someone sees before the price, what the paywall says, and what happens when they say no.</p>
+      </div>
+      <div class="nums">
+        <div><b>+25%</b><span>CR to purchase</span></div>
+        <div><b>+20%</b><span>ARPU</span></div>
+      </div>
+    </div>
+
+    <div class="cta-row">
+      <div class="qr"><img src="img/qr.svg" alt="QR code for the prototype"><span><b>Or open it on your phone</b>Scan to try the flow in your hand.</span></div>
+      <button class="bigbtn" data-view="proto">Open the prototype
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </button>
+    </div>
+  </div>
+</div>
+
+<div class="foot">
+  <div class="wrap">
+    Impact ranges are Adapty's expected effect from teardowns and A/B tests across subscription apps — not measured lift for CleanMy®Phone. Every price, rating, award and feature line here and in the prototype comes from CleanMy®Phone's own App Store listing, MacPaw's product page and its in-app screens.
+  </div>
+</div>
+</div><!-- /view-over -->
+
+<!-- ======================= PROTOTYPE ======================= -->
+<div class="view" id="view-proto">
+<div class="stage">
+  <div class="phonecol">
+    <div class="tools" id="tools">
+      <div class="seg" id="segLang"><button data-lang="en" class="on">EN</button><button data-lang="fr">FR</button><button data-lang="de">DE</button></div>
+      <div class="seg" id="segTheme"><button data-theme="dark" class="on">Dark</button><button data-theme="light">Light</button></div>
+      <button class="demo-btn" id="demoBtn"><svg viewBox="0 0 24 24" width="11" height="11" fill="currentColor"><path d="M7 4.5v15l12-7.5z"/></svg>30-sec walkthrough</button>
+    </div>
+    <div class="phone">
+      <div class="phone-in" id="phoneIn">
+        <div class="island"></div>
+        <div class="sbar" id="sbar">
+          <span>9:41</span>
+          <span class="glyphs">
+            <svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor"><rect x="0" y="7.5" width="3" height="3.5" rx="1"/><rect x="4.5" y="5.5" width="3" height="5.5" rx="1"/><rect x="9" y="3" width="3" height="8" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1"/></svg>
+            <svg width="16" height="11" viewBox="0 0 16 11" fill="currentColor"><path d="M8 10.5 5.6 7.9a3.4 3.4 0 0 1 4.8 0L8 10.5Zm0-5.6a6.4 6.4 0 0 0-4.5 1.9L1.7 4.9a9 9 0 0 1 12.6 0l-1.8 1.9A6.4 6.4 0 0 0 8 4.9Z"/></svg>
+            <svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x=".6" y=".6" width="20" height="10.8" rx="3" stroke="currentColor" stroke-opacity=".5"/><rect x="2.2" y="2.2" width="16.5" height="7.6" rx="1.8" fill="currentColor"/><path d="M22.3 4.1v3.8a2 2 0 0 0 0-3.8Z" fill="currentColor" fill-opacity=".5"/></svg>
+          </span>
+        </div>
+        <div class="homebar" id="homebar"></div>
+        <div class="finger" id="finger"></div>
+        <div class="screenwrap">
+
+<!-- WELCOME -->
+<section class="scr" data-id="welcome">
+  <div class="cp-bg-grad"></div>
+  <div class="scr-top" style="padding-top:96px"></div>
+  <div class="scr-body">
+    <div class="cp-icon"></div>
+    <h2 class="cp-h" data-t="wel.h"></h2>
+  </div>
+  <div class="scr-foot">
+    <p class="cp-sub" data-th="wel.sub" style="margin-bottom:16px"></p>
+    <button class="cp-btn" data-go="feature-a" data-t="wel.cta"></button>
+  </div>
+</section>
+
+<!-- FEATURE A: large media (kept, unchanged) -->
+<section class="scr" data-id="feature-a">
+  <div class="cp-bg-grad"></div>
+  <div class="scr-top"><button class="cp-back" data-back><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button></div>
+  <div class="scr-body">
+    <div class="cp-grid2">
+      <div class="cp-tile"><img src="img/m-concert.png" alt="18.2 GB video, 32:45"></div>
+      <div class="cp-tile"><img src="img/m-mountain.png" alt="16.5 GB video, 22:13"></div>
+      <div class="cp-tile"><img src="img/m-beach.png" alt="2.4 GB video, 1:34"></div>
+      <div class="cp-tile"><img src="img/m-sunset.png" alt="1.1 GB video, 0:53"></div>
+    </div>
+    <h2 class="cp-fh" data-t="fa.h"></h2>
+    <p class="cp-fs" data-t="fa.sub"></p>
+  </div>
+  <div class="scr-foot"><button class="cp-btn" data-go="feature-b" data-t="fa.cta"></button></div>
+</section>
+
+<!-- FEATURE B: duplicates + organize, MERGED from 3 original screens -->
+<section class="scr" data-id="feature-b">
+  <div class="cp-bg-grad"></div>
+  <div class="scr-top"><button class="cp-back" data-back><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button></div>
+  <div class="scr-body">
+    <div class="cp-card"><img src="img/d-plane.png" alt="Similar photo, selected"></div>
+    <div class="cp-grid2" style="margin-top:12px">
+      <div class="cp-tile"><img src="img/o-pets.png" alt="Pets"></div>
+      <div class="cp-tile"><img src="img/o-food.png" alt="Food"></div>
+      <div class="cp-tile"><img src="img/o-people.png" alt="People"></div>
+      <div class="cp-tile"><img src="img/o-travel.png" alt="Travel"></div>
+    </div>
+    <h2 class="cp-fh" data-t="fb.h"></h2>
+    <p class="cp-fs" data-t="fb.sub"></p>
+  </div>
+  <div class="scr-foot"><button class="cp-btn" data-go="library" data-t="fb.cta"></button></div>
+</section>
+
+<!-- LIBRARY SIZE (new — the input Idea 1 consumes) -->
+<section class="scr" data-id="library">
+  <div class="cp-bg-grad"></div>
+  <div class="scr-top">
+    <button class="cp-back" data-back><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+    <h2 class="cp-h" data-th="lib.h" style="margin-top:20px"></h2>
+    <p class="cp-sub" data-t="lib.sub"></p>
+  </div>
+  <div class="scr-body">
+    <div class="cp-wheelwrap">
+      <div class="cp-wheelbar"></div>
+      <div class="cp-wheel" id="wheel"></div>
+      <div class="cp-unit" id="wheelUnit"></div>
+    </div>
+    <p class="cp-note" data-th="lib.note"></p>
+  </div>
+  <div class="scr-foot"><button class="cp-btn" data-go="scan" data-t="lib.cta"></button></div>
+</section>
+
+<!-- SCAN (loader) -->
+<section class="scr scr--scan" data-id="scan">
+  <div class="cp-bg-grad"></div>
+  <div class="scr-top" style="padding-top:0"></div>
+  <div class="scr-body">
+    <div class="cp-loadwrap">
+      <div class="cp-spin"><svg viewBox="0 0 120 120" id="spin"></svg></div>
+      <h2 class="cp-h" style="margin-top:0" data-t="scan.h"></h2>
+      <div class="cp-lsteps" id="loadSteps">
+        <div class="cp-ls"><span class="d"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><span class="t" data-t="scan.s1"></span></div>
+        <div class="cp-ls"><span class="d"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><span class="t" data-t="scan.s2"></span></div>
+        <div class="cp-ls"><span class="d"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><span class="t" data-t="scan.s3"></span></div>
+        <div class="cp-ls"><span class="d"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><span class="t" data-t="scan.s4"></span></div>
+      </div>
+    </div>
+  </div>
+  <div class="scr-foot"></div>
+</section>
+
+<!-- RESULT (payoff) — Idea 1 lands here -->
+<section class="scr" data-id="result">
+  <div class="cp-bg-grad"></div>
+  <div class="scr-top">
+    <button class="cp-back" data-back><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+    <h2 class="cp-h" style="margin-top:14px" data-t="res.h"></h2>
+    <p class="cp-sub" id="resSub"></p>
+  </div>
+  <div class="scr-body">
+    <div class="cp-ring">
+      <svg viewBox="0 0 120 120" id="ring" width="168" height="168"></svg>
+      <div class="c"><b id="freeGb"></b><span data-t="res.gb"></span></div>
+    </div>
+    <div class="cp-stats">
+      <div class="cp-srow"><i style="background:var(--cp-teal)"></i><div><b id="dupN"></b><span data-t="res.dup"></span></div></div>
+      <div class="cp-srow"><i style="background:var(--cp-pink)"></i><div><b id="shotN"></b><span data-t="res.shot"></span></div></div>
+      <div class="cp-srow"><i style="background:var(--cp-orange)"></i><div><b id="vidN"></b><span data-t="res.vid"></span></div></div>
+    </div>
+    <div class="cp-lock">
+      <svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+      <div><b data-t="res.lockT"></b><span data-t="res.lockD"></span></div>
+    </div>
+  </div>
+  <div class="scr-foot"><button class="cp-btn" data-go="paywall" data-t="res.cta"></button></div>
+</section>
+
+<!-- PAYWALL — Idea 2 (headline) + Idea 3 (proof) -->
+<section class="scr scr--pay" data-id="paywall">
+  <div class="cp-bg-grad"></div>
+  <div class="scr-top">
+    <button class="cp-x" id="payClose" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    <div class="cp-icon" style="width:62px;height:62px;border-radius:18px"></div>
+    <h2 class="cp-payh" id="payH"></h2>
+    <p class="cp-paysub" id="paySub"></p>
+    <div class="cp-proof">
+      <span class="cp-pchip">★ 4.6 · 23K ratings</span>
+      <span class="cp-pchip">7M downloads</span>
+      <span class="cp-pchip">App of the Day</span>
+      <span class="cp-pchip">Red Dot Design Award</span>
+    </div>
+  </div>
+  <div class="scr-body">
+    <div class="cp-feat" id="featList">
+      <div class="cp-f"><span class="cp-dot" style="background:var(--cp-teal)"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><b data-t="pw.f2"></b></div>
+      <div class="cp-f"><span class="cp-dot" style="background:var(--cp-pink)"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><b data-t="pw.f1"></b></div>
+      <div class="cp-f"><span class="cp-dot" style="background:var(--cp-slate)"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><b data-t="pw.f3"></b></div>
+      <div class="cp-f"><span class="cp-dot" style="background:var(--cp-orange)"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><b data-t="pw.f4"></b></div>
+    </div>
+    <div class="cp-plans" id="planList">
+      <button class="cp-plan" data-v="month">
+        <span><span class="t" data-t="pw.monthly"></span><span class="s" data-th="pw.monthlyS"></span></span>
+        <span class="cp-radio"><i></i></span>
+      </button>
+      <button class="cp-plan" data-v="year">
+        <span class="cp-badge" data-t="pw.annualBadge"></span>
+        <span><span class="t" data-t="pw.annual"></span><span class="s" data-th="pw.annualS"></span></span>
+        <span class="cp-radio"><i></i></span>
+      </button>
+      <button class="cp-plan" data-v="life">
+        <span><span class="t" data-t="pw.lifetime"></span><span class="s" data-t="pw.lifetimeS"></span></span>
+        <span class="cp-radio"><i></i></span>
+      </button>
+    </div>
+    <div style="height:6px"></div>
+  </div>
+  <div class="scr-foot">
+    <p class="cp-trust" id="payTrust"></p>
+    <button class="cp-btn" id="payCta"></button>
+    <div class="cp-legal"><a data-t="lg.terms"></a><a data-t="lg.priv"></a><a data-t="lg.rest"></a></div>
+  </div>
+</section>
+
+<!-- OFFER — Idea 5, real Lifetime SKU, no trial, comparison archetype -->
+<section class="scr scr--offer sheet" data-id="offer">
+  <div class="cp-bg-grad"></div>
+  <div class="scr-top">
+    <button class="cp-x" id="offClose" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    <h2 class="cp-oh" style="margin-top:70px" data-t="of.h"></h2>
+    <p class="cp-osub" data-t="of.sub"></p>
+  </div>
+  <div class="scr-body">
+    <div class="cp-cmp">
+      <div class="cp-cmp-h"><span></span><span data-t="of.free"></span><span data-t="of.lifetime"></span></div>
+      <div class="cp-cmp-row"><span class="lab" data-t="of.r1"></span><span class="yn no">—</span><span class="yn yes">✓</span></div>
+      <div class="cp-cmp-row"><span class="lab" data-t="of.r2"></span><span class="yn no">—</span><span class="yn yes">✓</span></div>
+      <div class="cp-cmp-row"><span class="lab" data-t="of.r3"></span><span class="yn no">—</span><span class="yn yes">✓</span></div>
+      <div class="cp-cmp-row"><span class="lab" data-t="of.r4"></span><span class="yn no">—</span><span class="yn yes">✓</span></div>
+    </div>
+    <div class="cp-oprice"><b data-t="of.price"></b><span data-t="of.priceSub"></span></div>
+  </div>
+  <div class="scr-foot"><button class="cp-btn" id="offerCta" data-t="of.cta"></button></div>
+</section>
+
+<!-- PERMISSIONS — Idea 4, moved past the paywall -->
+<section class="scr" data-id="permissions">
+  <div class="cp-bg-grad"></div>
+  <div class="scr-top">
+    <h2 class="cp-h" style="margin-top:34px" data-t="perm.h"></h2>
+    <p class="cp-sub" data-t="perm.sub"></p>
+  </div>
+  <div class="scr-body">
+    <div class="cp-pcard">
+      <span class="ic"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></span>
+      <div class="tx"><b data-t="perm.n.t"></b><p data-t="perm.n.d"></p></div>
+      <button class="cp-allow" data-perm="n" data-t="perm.allow"></button>
+    </div>
+    <div class="cp-pcard" style="margin-top:12px">
+      <span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7Z"/></svg></span>
+      <div class="tx"><b data-t="perm.a.t"></b><p data-t="perm.a.d"></p></div>
+      <button class="cp-allow" data-perm="a" data-t="perm.allow"></button>
+    </div>
+  </div>
+  <div class="scr-foot"><button class="cp-btn" data-go="allset" data-t="perm.cta"></button></div>
+</section>
+
+<!-- ALL SET -->
+<section class="scr" data-id="allset">
+  <div class="cp-bg-grad"></div>
+  <div class="scr-top" style="padding-top:0"></div>
+  <div class="scr-body">
+    <div class="cp-check"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></div>
+    <h2 class="cp-h" data-t="as.h"></h2>
+    <p class="cp-sub" data-t="as.sub"></p>
+  </div>
+  <div class="scr-foot"><button class="cp-btn" data-go="welcome" data-t="as.cta"></button></div>
+</section>
+
+        </div>
+      </div>
+    </div>
+    <div class="demo-cap hidden" id="demoCap"><div class="bar"><i id="demoProg"></i></div><p id="demoTxt"></p><button id="demoStop">Stop</button></div>
+    <div class="chips" id="chips"></div>
+    <p class="chiphint">Jump to any screen — answers already filled in.</p>
+    <div class="qr"><img src="img/qr.svg" alt="QR code for this prototype"><span><b>Open it on your phone</b>Scan to try the flow in your hand.</span></div>
+  </div>
+  <div class="panelcol"><div class="pn" id="panel"></div></div>
+</div>
+</div><!-- /view-proto -->
+
+<script>
+/* ================= copy, per language (phone screens only) ================= */
+var LANGS = ['en','fr','de'];
+var T = {
+ 'wel.h':   ["Welcome to CleanMy®Phone","Bienvenue sur CleanMy®Phone","Willkommen bei CleanMy®Phone"],
+ 'wel.sub': ["By continuing, you agree to our <u>Terms of Use</u>. To learn more about how we collect, use, share and protect your personal data, please see our <u>Privacy Policy</u>.",
+             "En continuant, vous acceptez nos <u>Conditions d'utilisation</u>. Pour en savoir plus sur la collecte et la protection de vos données, consultez notre <u>Politique de confidentialité</u>.",
+             "Mit der Fortsetzung stimmst du unseren <u>Nutzungsbedingungen</u> zu. Mehr dazu, wie wir deine Daten erheben und schützen, findest du in unserer <u>Datenschutzerklärung</u>."],
+ 'wel.cta': ["Continue","Continuer","Weiter"],
+ 'fa.h':    ["Free space fast, cleaning large media &amp; long videos","Libérez de l'espace en nettoyant vos fichiers lourds et longues vidéos","Schnell Speicher freigeben: große Medien &amp; lange Videos löschen"],
+ 'fa.sub':  ["Delete accidental recordings in your pocket or videos from concerts you never watch","Supprimez les vidéos accidentelles ou les concerts que vous ne regardez jamais","Lösche versehentliche Aufnahmen oder Konzertvideos, die du nie ansiehst"],
+ 'fa.cta':  ["I See","J'ai compris","Verstanden"],
+ 'fb.h':    ["Clean up duplicates and organize what's left, automatically","Supprimez les doublons et organisez le reste, automatiquement","Duplikate entfernen und den Rest automatisch organisieren"],
+ 'fb.sub':  ["Remove similars, exact duplicates and old screenshots, then let AI sort what stays into Pets, Food, People and Travel","Supprimez similaires, doublons exacts et vieilles captures, puis laissez l'IA trier le reste par Animaux, Repas, Personnes et Voyages","Entferne ähnliche Fotos, exakte Duplikate und alte Screenshots – der Rest wird per KI in Haustiere, Essen, Personen und Reisen sortiert"],
+ 'fb.cta':  ["Let's Start","C'est parti","Los geht's"],
+ 'lib.h':   ["About how many photos &amp; videos are on your phone?","Environ combien de photos et vidéos sur votre téléphone&nbsp;?","Wie viele Fotos &amp; Videos hat dein Handy ungefähr?"],
+ 'lib.sub': ["We'll scan for space you can free up right now.","Nous allons rechercher l'espace que vous pouvez libérer maintenant.","Wir suchen nach Speicherplatz, den du jetzt freigeben kannst."],
+ 'lib.unit':["photos","photos","Fotos"],
+ 'lib.note':["Just a rough number — you can always run a full scan later.","Une estimation suffit — vous pourrez lancer une analyse complète plus tard.","Nur ein grober Wert — einen vollständigen Scan kannst du später starten."],
+ 'lib.cta': ["Scan My Library","Analyser ma photothèque","Mediathek scannen"],
+ 'scan.h':  ["Scanning your library…","Analyse de votre photothèque…","Deine Mediathek wird gescannt…"],
+ 'scan.s1': ["Checking large media &amp; long videos","Vérification des fichiers lourds &amp; longues vidéos","Große Medien &amp; lange Videos werden geprüft"],
+ 'scan.s2': ["Finding duplicate &amp; similar photos","Recherche des doublons &amp; photos similaires","Duplikate &amp; ähnliche Fotos werden gesucht"],
+ 'scan.s3': ["Clearing old screenshots &amp; blurred shots","Nettoyage des vieilles captures &amp; photos floues","Alte Screenshots &amp; unscharfe Fotos werden geprüft"],
+ 'scan.s4': ["Sorting into smart AI categories","Tri en catégories intelligentes par IA","Einsortieren in smarte KI-Kategorien"],
+ 'res.h':   ["Your free space is ready","Votre espace libérable est prêt","Dein freier Speicher steht bereit"],
+ 'res.sub': ["Based on a quick preview scan of {n} photos &amp; videos.","D'après un aperçu rapide de {n} photos et vidéos.","Basierend auf einer kurzen Vorschau von {n} Fotos &amp; Videos."],
+ 'res.gb':  ["GB you could free up","Go libérables","GB frei verfügbar"],
+ 'res.dup': ["Duplicates &amp; similars","Doublons &amp; similaires","Duplikate &amp; ähnliche Fotos"],
+ 'res.shot':["Screenshots &amp; clutter","Captures &amp; fichiers inutiles","Screenshots &amp; unnötige Dateien"],
+ 'res.vid': ["Large videos","Vidéos lourdes","Große Videos"],
+ 'res.lockT':["Full cleanup is Premium","Le nettoyage complet est Premium","Vollständige Bereinigung ist Premium"],
+ 'res.lockD':["This free preview only counts what's there — removing it needs Premium.","Cet aperçu gratuit ne fait que compter — la suppression nécessite Premium.","Diese kostenlose Vorschau zählt nur — das Entfernen braucht Premium."],
+ 'res.cta': ["See What's Inside","Voir le détail","Details ansehen"],
+ 'pw.f1':   ["Clean large media &amp; long videos","Nettoyer fichiers lourds &amp; longues vidéos","Große Medien &amp; lange Videos bereinigen"],
+ 'pw.f2':   ["Remove duplicate &amp; similar photos","Supprimer doublons &amp; photos similaires","Duplikate &amp; ähnliche Fotos entfernen"],
+ 'pw.f3':   ["Clear old screenshots &amp; blurred shots","Nettoyer vieilles captures &amp; photos floues","Alte Screenshots &amp; unscharfe Fotos entfernen"],
+ 'pw.f4':   ["Organize library with smart AI categories","Organiser la photothèque par IA","Mediathek mit smarten KI-Kategorien organisieren"],
+ 'pw.monthly':["Monthly","Mensuel","Monatlich"],
+ 'pw.monthlyS':["<em>3-day free trial</em>, then $7.99/mo","<em>Essai gratuit de 3 jours</em>, puis 7,99&nbsp;$/mois","<em>3 Tage kostenlos testen</em>, danach 7,99&nbsp;$/Monat"],
+ 'pw.annual':["Annual","Annuel","Jährlich"],
+ 'pw.annualS':["<em>3-day free trial</em>, then $36.99/yr — $3.08/mo","<em>Essai gratuit de 3 jours</em>, puis 36,99&nbsp;$/an — 3,08&nbsp;$/mois","<em>3 Tage kostenlos testen</em>, danach 36,99&nbsp;$/Jahr — 3,08&nbsp;$/Monat"],
+ 'pw.annualBadge':["Best Value","Meilleure offre","Bestes Angebot"],
+ 'pw.lifetime':["Lifetime","À vie","Lebenslang"],
+ 'pw.lifetimeS':["One-time $34.99 · no trial, no renewal","Paiement unique 34,99&nbsp;$ · sans essai ni renouvellement","Einmalig 34,99&nbsp;$ · kein Test, keine Verlängerung"],
+ 'pw.ctaTrial':["Start 3-Days Free Trial","Essai gratuit de 3 jours","3 Tage kostenlos testen"],
+ 'pw.ctaLife':["Get Lifetime Access — $34.99","Accès à vie — 34,99&nbsp;$","Lebenslangen Zugang — 34,99&nbsp;$"],
+ 'pw.trustTrial':["No payment now · cancel anytime in Settings","Aucun paiement maintenant · annulez à tout moment","Jetzt keine Zahlung · jederzeit in den Einstellungen kündbar"],
+ 'pw.trustLife':["Pay once · yours forever","Payez une fois · à vous pour toujours","Einmal zahlen · für immer deins"],
+ 'lg.terms':["Terms of Use","Conditions","Nutzungsbedingungen"],
+ 'lg.priv': ["Privacy Policy","Confidentialité","Datenschutz"],
+ 'lg.rest': ["Restore","Restaurer","Wiederherstellen"],
+ 'of.h':    ["Skip the subscription. Own it, once.","Zéro abonnement. Achetez-le, une fois.","Kein Abo. Einmal kaufen, für immer."],
+ 'of.sub':  ["A one-time alternative to the trial you just closed.","Une alternative unique à l'essai que vous venez de fermer.","Eine einmalige Alternative zum gerade geschlossenen Test."],
+ 'of.free': ["Free","Gratuit","Kostenlos"],
+ 'of.lifetime':["Lifetime","À vie","Lebenslang"],
+ 'of.r1':   ["Remove duplicates &amp; similars","Supprimer doublons &amp; similaires","Duplikate &amp; ähnliche Fotos entfernen"],
+ 'of.r2':   ["Clean large media &amp; long videos","Nettoyer fichiers lourds &amp; longues vidéos","Große Medien &amp; lange Videos bereinigen"],
+ 'of.r3':   ["Smart AI categories","Catégories intelligentes par IA","Smarte KI-Kategorien"],
+ 'of.r4':   ["All future updates","Toutes les futures mises à jour","Alle zukünftigen Updates"],
+ 'of.price':["$34.99","34,99&nbsp;$","34,99&nbsp;$"],
+ 'of.priceSub':["One-time payment · no trial · no renewal","Paiement unique · sans essai · sans renouvellement","Einmalzahlung · kein Test · keine Verlängerung"],
+ 'of.cta':  ["Get Lifetime Access","Obtenir l'accès à vie","Lebenslangen Zugang erhalten"],
+ 'perm.h':  ["A couple quick things","Quelques détails rapides","Noch ein paar kurze Dinge"],
+ 'perm.sub':["So CleanMy®Phone can notify you and personalize your experience.","Pour que CleanMy®Phone puisse vous notifier et personnaliser votre expérience.","Damit CleanMy®Phone dich benachrichtigen und dein Erlebnis personalisieren kann."],
+ 'perm.n.t':["Send You Notifications","Vous envoyer des notifications","Dir Benachrichtigungen senden"],
+ 'perm.n.d':["Notifications may include alerts, sounds, and icon badges.","Les notifications peuvent inclure alertes, sons et badges.","Benachrichtigungen können Hinweise, Töne und Badges enthalten."],
+ 'perm.a.t':["Track Your Activity","Suivre votre activité","Deine Aktivität verfolgen"],
+ 'perm.a.d':["This helps us understand what led you to CleanMy®Phone and how to communicate its value better.","Cela nous aide à comprendre ce qui vous a mené à CleanMy®Phone.","Das hilft uns zu verstehen, was dich zu CleanMy®Phone geführt hat."],
+ 'perm.allow':["Allow","Autoriser","Erlauben"],
+ 'perm.cta':["Continue","Continuer","Weiter"],
+ 'as.h':    ["All Set","Tout est prêt","Alles bereit"],
+ 'as.sub':  ["Your first scan is ready whenever you are.","Votre premier scan est prêt quand vous le souhaitez.","Dein erster Scan ist bereit, wann immer du willst."],
+ 'as.cta':  ["Start Cleaning","Commencer le nettoyage","Mit dem Aufräumen beginnen"]
+};
+var LOCALE = {en:'en-US', fr:'fr-FR', de:'de-DE'};
+var LIB_VALS = [1000,3000,7000,15000,25000];
+
+/* ================= state ================= */
+function defaults(){ return { lang:S0.lang, theme:S0.theme, library:7000, plan:'year', permN:false, permA:false }; }
+var S0 = {lang:'en', theme:'dark'};
+var S = defaults();
+function L(){ return LANGS.indexOf(S.lang); }
+function t(k,v){ var s=(T[k]||[k])[L()]; if(v) Object.keys(v).forEach(function(x){ s=s.split('{'+x+'}').join(v[x]); }); return s; }
+function num(n){ return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,S.lang==='fr'?' ':(S.lang==='de'?'.':',')); }
+
+/* ================= derived math — visibly consumed downstream ================= */
+function dupCount(){ return Math.round(S.library*0.045); }
+function shotCount(){ return Math.round(S.library*0.03); }
+function vidCount(){ return Math.max(2,Math.round(S.library*0.008)); }
+function freeGB(){ var g=S.library/1000*1.3; g=Math.max(1.2,Math.min(18,g)); return Math.round(g*10)/10; }
+
+/* ================= marks ================= */
+var DONUT=['var(--cp-teal)','var(--cp-pink)','var(--cp-orange)'];
+function ringSVG(){
+  var d=dupCount(),s=shotCount(),v=vidCount(),total=d+s+v||1;
+  var r=52,C=2*Math.PI*r,segs=[d/total,s/total,v/total],off=0,h='<circle cx="60" cy="60" r="52" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="11"/>';
+  segs.forEach(function(frac,i){ var len=C*frac; h+='<circle cx="60" cy="60" r="52" fill="none" stroke="'+DONUT[i]+'" stroke-width="11" stroke-linecap="round" stroke-dasharray="'+Math.max(0,len-3)+' '+(C-len+3)+'" stroke-dashoffset="'+(-off)+'" transform="rotate(-90 60 60)"/>'; off+=len; });
+  document.getElementById('ring').innerHTML=h;
+}
+function spinSVG(){
+  var r=48,C=2*Math.PI*r,seg=C/4,h='';
+  DONUT.concat(['rgba(255,255,255,.35)']).forEach(function(c,i){ h+='<circle cx="60" cy="60" r="'+r+'" fill="none" stroke="'+c+'" stroke-width="10" stroke-linecap="round" stroke-dasharray="'+(seg-6)+' '+(C-seg+6)+'" stroke-dashoffset="'+(-i*seg)+'"/>'; });
+  document.getElementById('spin').innerHTML=h;
+}
+spinSVG();
+
+/* ================= builders ================= */
+var IH=44, wheel=document.getElementById('wheel'), wTimer=null;
+function buildWheel(){ var h='<div class="cp-sp"></div>'; LIB_VALS.forEach(function(v){ h+='<div class="cp-it">'+num(v)+'</div>'; });
+  wheel.innerHTML=h+'<div class="cp-sp"></div>'; setWheel(); }
+function paintWheel(){ var idx=Math.round(wheel.scrollTop/IH); wheel.querySelectorAll('.cp-it').forEach(function(it,i){ var d=Math.abs(i-idx); it.style.opacity=d===0?1:(d===1?.45:.2); }); return idx; }
+function setWheel(){ var idx=LIB_VALS.indexOf(S.library); if(idx<0) idx=2; wheel.scrollTop=idx*IH; paintWheel(); }
+wheel.addEventListener('scroll',function(){ var idx=paintWheel(); clearTimeout(wTimer);
+  wTimer=setTimeout(function(){ idx=Math.max(0,Math.min(LIB_VALS.length-1,idx)); var nv=LIB_VALS[idx]; if(nv!==S.library){ S.library=nv; } syncScreen(true); },120); });
+
+function applyStatic(){
+  document.documentElement.lang=S.lang;
+  document.querySelectorAll('[data-t]').forEach(function(el){ el.innerHTML=t(el.dataset.t); });
+  document.querySelectorAll('[data-th]').forEach(function(el){ el.innerHTML=t(el.dataset.th); });
+  document.getElementById('wheelUnit').textContent=t('lib.unit');
+  buildWheel();
+}
+
+/* ================= everything downstream reads S ================= */
+function syncScreen(fromWheel){
+  if(!fromWheel) setWheel();
+  var d=dupCount(), s=shotCount(), v=vidCount(), g=freeGB();
+  document.getElementById('resSub').innerHTML=t('res.sub',{n:num(S.library)});
+  document.getElementById('freeGb').textContent=g;
+  document.getElementById('dupN').textContent=num(d);
+  document.getElementById('shotN').textContent=num(s);
+  document.getElementById('vidN').textContent=num(v);
+  ringSVG();
+
+  document.getElementById('payH').textContent = (S.lang==='fr'?("Libérez "+g+" Go en moins d'une minute"):(S.lang==='de'?(g+" GB in unter einer Minute freigeben"):("Free up "+g+" GB in under a minute")));
+  document.getElementById('paySub').textContent = (S.lang==='fr'? (num(d+s+v)+" doublons, captures et longues vidéos trouvés sur votre téléphone") : (S.lang==='de'? (num(d+s+v)+" Duplikate, Screenshots & lange Videos auf deinem Handy gefunden") : (num(d+s+v)+" duplicates, screenshots & long videos found on your phone")));
+
+  document.querySelectorAll('#planList .cp-plan').forEach(function(b){ b.classList.toggle('on', b.dataset.v===S.plan); });
+  var isLife = S.plan==='life';
+  document.getElementById('payTrust').textContent = isLife ? t('pw.trustLife') : t('pw.trustTrial');
+  document.getElementById('payCta').textContent = isLife ? t('pw.ctaLife') : t('pw.ctaTrial');
+
+  document.querySelectorAll('[data-perm]').forEach(function(b){ var on = b.dataset.perm==='n'?S.permN:S.permA; b.classList.toggle('on',on); });
+}
+
+/* ================= router ================= */
+var ORDER=['welcome','feature-a','feature-b','library','scan','result','paywall','offer','permissions','allset'];
+var LABEL={welcome:'Welcome','feature-a':'Large media','feature-b':'Duplicates & AI',library:'Library size',scan:'Scan',result:'Free space found',paywall:'Paywall',offer:'Offer on close',permissions:'Permissions',allset:'All Set'};
+var scr={}, hist=[], cur='welcome', loadTimers=[];
+document.querySelectorAll('.scr').forEach(function(s){ scr[s.dataset.id]=s; });
+
+function chrome(){ var dark=S.theme!=='light'; document.getElementById('sbar').classList.toggle('dim',!dark); document.getElementById('homebar').classList.toggle('dim',!dark); }
+function enter(id){ chrome(); paintChips(); paintPanel(); clearLoad(); if(id==='scan') runLoader(); if(id==='library') requestAnimationFrame(setWheel); }
+function go(id,opts){
+  opts=opts||{}; if(id===cur) return;
+  var from=scr[cur], to=scr[id];
+  if(!opts.back) hist.push(cur);
+  if(from){ from.classList.remove('is-active');
+    if(!to.classList.contains('sheet') && !from.classList.contains('sheet')) from.classList.add('is-past'); }
+  Object.keys(scr).forEach(function(k){ if(k!==id&&k!==cur) scr[k].classList.remove('is-active'); });
+  to.classList.remove('is-past'); to.classList.add('is-active');
+  cur=id; enter(id);
+}
+function back(){
+  if(!hist.length) return;
+  var prev=hist.pop();
+  scr[cur].classList.remove('is-active');
+  scr[prev].classList.remove('is-past'); scr[prev].classList.add('is-active');
+  cur=prev; enter(prev);
+}
+function jump(id){
+  var i=ORDER.indexOf(id);
+  Object.keys(scr).forEach(function(k){ scr[k].classList.add('nofx'); scr[k].classList.remove('is-active','is-past'); });
+  hist=ORDER.slice(0,i<0?0:i);
+  scr[id].classList.add('is-active'); cur=id;
+  requestAnimationFrame(function(){ requestAnimationFrame(function(){
+    Object.keys(scr).forEach(function(k){ scr[k].classList.remove('nofx'); }); }); });
+  syncScreen(); enter(id);
+}
+var chipKey='';
+function paintChips(){
+  var c=document.getElementById('chips');
+  if(chipKey!==ORDER.join()){ chipKey=ORDER.join(); c.innerHTML='';
+    ORDER.forEach(function(id){
+      var b=document.createElement('button'); b.className='chip'+(id==='offer'?' offer':''); b.textContent=LABEL[id];
+      b.dataset.id=id; b.onclick=function(){ stopDemo(); jump(id); }; c.appendChild(b);
+    });
+  }
+  c.querySelectorAll('.chip').forEach(function(b){ b.classList.toggle('on', b.dataset.id===cur); });
+}
+
+function clearLoad(){ loadTimers.forEach(clearTimeout); loadTimers=[]; }
+function runLoader(){
+  var k=demo.on?0.48:1;
+  var steps=[].slice.call(document.querySelectorAll('#loadSteps .cp-ls'));
+  steps.forEach(function(s){ s.classList.remove('on'); });
+  steps.forEach(function(s,i){ loadTimers.push(setTimeout(function(){ s.classList.add('on'); },(500+i*700)*k)); });
+  loadTimers.push(setTimeout(function(){ if(cur==='scan') go('result'); },3600*k));
+}
+
+/* ================= wiring ================= */
+document.querySelectorAll('[data-go]').forEach(function(b){ b.addEventListener('click',function(){ if(!b.disabled) go(b.dataset.go); }); });
+document.querySelectorAll('[data-back]').forEach(function(b){ b.addEventListener('click',back); });
+document.querySelectorAll('#planList .cp-plan').forEach(function(b){ b.addEventListener('click',function(){ S.plan=b.dataset.v; syncScreen(); }); });
+document.getElementById('payClose').addEventListener('click',function(){ go('offer'); });
+document.getElementById('offClose').addEventListener('click',function(){ go('permissions'); });
+document.getElementById('payCta').addEventListener('click',function(){ go('permissions'); });
+document.getElementById('offerCta').addEventListener('click',function(){ go('permissions'); });
+document.querySelectorAll('[data-perm]').forEach(function(b){ b.addEventListener('click',function(){ if(b.dataset.perm==='n') S.permN=!S.permN; else S.permA=!S.permA; syncScreen(); }); });
+
+function setSeg(id,attr,val){ document.querySelectorAll('#'+id+' button').forEach(function(b){ b.classList.toggle('on', b.dataset[attr]===val); }); }
+function setLang(l){ S.lang=l; S0.lang=l; setSeg('segLang','lang',l); applyStatic(); syncScreen(); paintPanel(); }
+function setTheme(th){ S.theme=th; S0.theme=th; document.getElementById('phoneIn').classList.toggle('cp-light',th==='light'); setSeg('segTheme','theme',th); chrome(); }
+document.querySelectorAll('#segLang button').forEach(function(b){ b.addEventListener('click',function(){ stopDemo(); setLang(b.dataset.lang); }); });
+document.querySelectorAll('#segTheme button').forEach(function(b){ b.addEventListener('click',function(){ setTheme(b.dataset.theme); }); });
+
+/* ================= the 30-second walkthrough ================= */
+var demo={tok:0,on:false,t0:0,iv:null}, finger=document.getElementById('finger'), phoneIn=document.getElementById('phoneIn');
+function W(ms){ return new Promise(function(r){ setTimeout(r,ms); }); }
+function cap(txt){ document.getElementById('demoTxt').textContent=txt; }
+async function tap(sel,tok){
+  if(demo.tok!==tok) throw 0;
+  var el=document.querySelector(sel); if(!el) return;
+  var r=el.getBoundingClientRect(), p=phoneIn.getBoundingClientRect(), z=p.width/phoneIn.offsetWidth||1;
+  finger.style.left=((r.left-p.left+r.width/2)/z)+'px'; finger.style.top=((r.top-p.top+r.height/2)/z)+'px';
+  finger.classList.add('show'); await W(380); if(demo.tok!==tok) throw 0;
+  finger.classList.add('press'); await W(120); finger.classList.remove('press'); el.click(); await W(160);
+  if(demo.tok!==tok) throw 0;
+}
+async function pause(ms,tok){ await W(ms); if(demo.tok!==tok) throw 0; }
+function startDemo(){
+  stopDemo(); var tok=++demo.tok; demo.on=true; demo.t0=Date.now();
+  var keep={lang:S.lang,theme:S.theme}; S=defaults(); S.lang=keep.lang; S.theme=keep.theme;
+  applyStatic(); jump('welcome');
+  document.getElementById('demoCap').classList.remove('hidden');
+  demo.iv=setInterval(function(){ document.getElementById('demoProg').style.width=Math.min(100,(Date.now()-demo.t0)/280)+'%'; },200);
+  (async function(){
+    try{
+      cap('A new install opens on your welcome screen — not on a price.'); await pause(1500,tok);
+      await tap('[data-id=welcome] .cp-btn',tok);
+      cap('Your large-media screen, exactly as it ships.'); await pause(1400,tok);
+      await tap('[data-id=feature-a] .cp-btn',tok);
+      cap('Duplicates and AI organize, merged into one screen to make room.'); await pause(1500,tok);
+      await tap('[data-id=feature-b] .cp-btn',tok);
+      cap('One new step: about how big their library is.'); await pause(500,tok);
+      wheel.scrollTo({top:4*IH,behavior:'smooth'}); await pause(900,tok); S.library=25000; setWheel(); syncScreen(true);
+      await tap('[data-id=library] .cp-btn',tok);
+      cap('A real scan — the same one your app runs today, just earlier.'); await pause(3700,tok);
+      cap('The result: a real number, before any price.'); await pause(1700,tok);
+      await tap('[data-id=result] .cp-btn',tok);
+      cap('The paywall headline now names that number, with your own proof above the plans.'); await pause(2000,tok);
+      await tap('#planList [data-v=life]',tok); await pause(500,tok); await tap('#planList [data-v=year]',tok); await pause(500,tok);
+      cap('They close it. A real second chance — lifetime, no trial — not a repeat.'); await tap('#payClose',tok); await pause(2200,tok);
+      cap('Notifications and tracking, asked after they have seen value — not before.'); await tap('#offClose',tok); await pause(1800,tok);
+      finger.classList.remove('show'); await pause(600,tok);
+      cap('That is the flow — five ideas, your design, unchanged.'); await pause(2200,tok); stopDemo();
+    }catch(e){}
+  })();
+}
+function stopDemo(){ if(!demo.on) return; demo.tok++; demo.on=false; clearInterval(demo.iv); finger.classList.remove('show','press');
+  document.getElementById('demoCap').classList.add('hidden'); }
+document.getElementById('demoBtn').addEventListener('click',startDemo);
+document.getElementById('demoStop').addEventListener('click',stopDemo);
+phoneIn.addEventListener('pointerdown',function(e){ if(e.isTrusted && demo.on) stopDemo(); });
+</script>
+<script>
+/* ---- the short panel: hypothesis + potential outcome, nothing else ---- */
+var IDEA1_HYP = 'Try a free preview scan right here, <b>because today the first real scan — the one that finds your real "Duplicates: 43, Similar photos: 29" — only runs after someone has already paid $36.99/year</b>. A rough library size is enough to show a believable number before any price appears.';
+var PANEL = {
+welcome:{ctx:true,t:'Welcome screen',
+ kept:'Untouched — your purple gradient, your pink clock-hand icon, your exact headline and light-blue Continue button.'},
+'feature-a':{ctx:true,t:'Large media — kept, unchanged',
+ kept:'Your real 2×2 video grid with the real GB badges, durations and checkmarks, and your own "I See" button copy.'},
+'feature-b':{ctx:true,t:'Duplicates + AI organize — merged',
+ kept:'We merged your three middle carousel screens (duplicates, unnecessary files, organize) into one, using your own "Similar" card and your own Pets/Food/People/Travel tiles, to make room for the scan below without lengthening onboarding.'},
+library:{n:1,t:'Show what’s clogging their phone, before the price',
+ hyp:IDEA1_HYP, out:'CR +15–20%',
+ kept:'A new screen, in your own purple and your own control style — nothing here copies another app.'},
+scan:{n:1,t:'Show what’s clogging their phone, before the price',
+ hyp:IDEA1_HYP, out:'CR +15–20%',
+ kept:'Your own spinner colours (teal, pink, orange) from the duplicate, media and AI-category screens.'},
+result:{n:1,t:'Show what’s clogging their phone, before the price',
+ hyp:IDEA1_HYP, out:'CR +15–20%',
+ kept:'The number moves with the wheel on the previous screen — change the library size and the GB, the ring and the paywall headline all update.'},
+paywall:{n:2,t:'Name the exact number in your headline',
+ hyp:'Try replacing "Premium Plan" with the real number the preview scan just found, <b>because a specific promise about this phone converts better than a generic plan name</b>. Go back to Library size and change it — the headline here moves with it.',
+ hyp2:'Try adding your 4.6★ (23K ratings), 7M downloads, App of the Day and Red Dot Design Award above the plans, <b>because none of your real proof currently appears anywhere inside the paywall itself</b> — it only lives on MacPaw’s site and the App Store listing.',
+ n2:3, out2:'CR +10–15%',
+ kept:'Your exact Monthly / Annual / Lifetime three-tier picker, your 3-day trial framing and your light-blue CTA — only the headline and the proof row are new.',
+ out:'CR +10–15%'},
+offer:{n:5,t:'Give the close button a real offer, not a repeat trial',
+ hyp:'Try your own "Unlimited access" lifetime SKU at $34.99 as the one thing shown on close, <b>because today closing the paywall shows nothing — someone who just said no to a subscription gets no second chance at all</b>. $34.99 is your real, store-published price; nothing here is invented.',
+ kept:'A comparison archetype, deliberately different from the main paywall’s trial-tier picker — same purple, same checkmarks, same button shape.',
+ out:'ARPU +10–15%'},
+permissions:{n:4,t:'Move notification &amp; tracking prompts past the paywall',
+ hyp:'Try asking for Notifications and Tracking after someone has subscribed (or taken the lifetime offer), <b>because today both system dialogs interrupt a brand-new install before they have reached a single feature screen</b>. Both permissions still get asked — just once there is already a reason to say yes.',
+ kept:'The two permissions themselves are unchanged system dialogs; only their position in the flow moved. The cards here are a branded stand-in for the same two iOS prompts.',
+ out:'CR +10–15%'},
+allset:{ctx:true,t:'All Set — kept, unchanged',
+ kept:'Your real post-subscription welcome screen: the checkmark and the handoff into the app.'}
+};
+
+function outBlock(lab,val){
+  return '<div class="pn-out"><div class="lab">'+lab+'</div><div class="v">'+val+'</div></div>';
+}
+function paintPanel(){
+  var d=PANEL[cur]; if(!d) return;
+  var h='';
+  if(d.ctx){
+    h += '<div class="pn-n ctx">Context · no change proposed</div><h3 class="pn-t">'+d.t+'</h3>'
+       + '<div class="pn-kept">'+d.kept+'</div>';
+  } else {
+    h += '<div class="pn-n">Idea '+d.n+' of 5</div><h3 class="pn-t">'+d.t+'</h3>'
+       + '<p class="pn-hyp">'+d.hyp+'</p>'
+       + outBlock('Potential outcome · based on Adapty data', d.out);
+    if(d.hyp2){
+      h += '<div class="pn-sep"></div>'
+         + '<div class="pn-n">Idea '+d.n2+' of 5</div>'
+         + '<p class="pn-hyp" style="margin-top:12px">'+d.hyp2+'</p>'
+         + outBlock('Potential outcome · based on Adapty data', d.out2);
+    }
+    h += '<div class="pn-kept"><b>Your design, unchanged.</b> '+d.kept+'</div>';
+  }
+  if(S.lang!=='en') h += '<div class="pn-kept"><b>Language.</b> Screens are shown in '+(S.lang==='fr'?'French':'German')+' to show one flow serving every market. Store prices stay as published in USD.</div>';
+  h += '<div class="pn-foot">Ranges are Adapty’s expected effect from tests across 30,000+ subscription apps — not measured lift for CleanMy®Phone. '
+     + 'Prices, ratings, awards and feature lines come from your own published material.</div>';
+  document.getElementById('panel').innerHTML = h;
+}
+
+/* ---- views, jumps from the overview ---- */
+function showView(v){
+  if(v!=='proto') stopDemo();
+  document.querySelectorAll('.view').forEach(function(x){ x.classList.remove('on'); });
+  document.getElementById('view-'+v).classList.add('on');
+  document.querySelectorAll('.nav-links button[data-view]').forEach(function(b){ b.classList.toggle('on', b.dataset.view===v); });
+  window.scrollTo(0,0);
+  if(v==='proto' && cur==='library') requestAnimationFrame(setWheel);
+}
+document.querySelectorAll('[data-view]').forEach(function(b){ b.addEventListener('click',function(){ showView(b.dataset.view); }); });
+document.querySelectorAll('.idea[data-jump]').forEach(function(b){
+  b.addEventListener('click',function(){ showView('proto'); jump(b.dataset.jump); });
+});
+document.querySelectorAll('[data-demo]').forEach(function(b){ b.addEventListener('click',function(){ showView('proto'); startDemo(); }); });
+
+applyStatic();
+scr.welcome.classList.add('is-active');
+syncScreen(); chrome(); paintChips(); paintPanel();
+if(/[?&]open=proto/.test(location.search)) showView('proto');
+</script>
+</body>
+</html>
